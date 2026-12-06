@@ -10,4 +10,8 @@ abstract class PetRepository {
   Future<void> savePets(List<Pet> pets);
 
   Future<void> deletePet(String id);
+
+  Future<bool> hasGivenVitaminToday(String petId, int gameDay);
+
+  Future<void> recordVitaminGiven(String petId, int gameDay);
 }
