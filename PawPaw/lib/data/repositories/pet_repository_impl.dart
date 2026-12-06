@@ -11,6 +11,8 @@ class PetRepositoryImpl implements PetRepository {
 
   static const String _petsKey = 'pets';
 
+  static const String _vitaminRecordsKey = 'vitamin_records';
+
   Map<String, dynamic> _petToJson(Pet pet) {
     return {
       'id': pet.id,
@@ -96,5 +98,42 @@ class PetRepositoryImpl implements PetRepository {
     pets.removeWhere((pet) => pet.id == id);
 
     await savePets(pets);
+  }
+
+  @override
+  Future<bool> hasGivenVitaminToday(String petId, int gameDay) async {
+    final data = await _storageService.getString(_vitaminRecordsKey);
+
+    if (data == null) {
+      return false;
+    }
+
+    final records = jsonDecode(data) as Map<String, dynamic>;
+    final pets = List<String>.from(records[gameDay.toString()] ?? []);
+
+    return pets.contains(petId);
+  }
+
+  @override
+  Future<void> recordVitaminGiven(String petId, int gameDay) async {
+    final data = await _storageService.getString(_vitaminRecordsKey);
+
+    final Map<String, dynamic> records = data == null
+        ? {}
+        : jsonDecode(data) as Map<String, dynamic>;
+
+    final dayKey = gameDay.toString();
+    final pets = List<String>.from(records[dayKey] ?? []);
+
+    if (!pets.contains(petId)) {
+      pets.add(petId);
+    }
+
+    records[dayKey] = pets;
+
+    await _storageService.setString(
+      _vitaminRecordsKey,
+      jsonEncode(records),
+    );
   }
 }
