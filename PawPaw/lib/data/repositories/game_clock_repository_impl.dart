@@ -10,16 +10,11 @@ class GameClockRepositoryImpl implements GameClockRepository {
 
   @override
   Future<int> getCurrentHour() async {
-    final hour = await _storageService.getString(_hourKey);
-
-    return int.tryParse(hour ?? '') ?? 0;
+    return await _storageService.getInt(_hourKey) ?? 0;
   }
 
   @override
   Future<void> setCurrentHour(int hour) async {
-    await _storageService.setString(
-      _hourKey,
-      hour.toString(),
-    );
+    await _storageService.setInt(_hourKey, hour);
   }
 }
