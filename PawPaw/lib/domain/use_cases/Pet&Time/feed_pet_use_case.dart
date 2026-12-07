@@ -12,7 +12,7 @@ class FeedPetUseCase {
   });
 
   static const String biskuitId = 'biskuit';
-  static const String ikanBakarId = 'ikan_bakar';
+  static const String ikanBakarId = 'ikan';
   static const String obatId = 'obat';
   static const String vitaminId = 'vitamin';
 

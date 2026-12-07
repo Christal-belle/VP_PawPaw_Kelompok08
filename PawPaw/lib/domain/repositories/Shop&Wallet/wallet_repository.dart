@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../models/wallet_transaction.dart';
+import '../../models/Shop&Wallet/wallet_transaction.dart';
 
 abstract class WalletRepository implements Listenable {
   int get balance;
