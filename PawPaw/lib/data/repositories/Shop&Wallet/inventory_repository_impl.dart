@@ -1,11 +1,11 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import '../../domain/models/inventory_entry.dart';
-import '../../domain/models/item_catalog.dart';
-import '../../domain/models/shop_rules.dart';
-import '../../domain/repositories/inventory_repository.dart';
-import '../services/save_queue.dart';
-import '../services/storage_service.dart';
+import '../../../domain/models/Shop&Wallet/inventory_entry.dart';
+import '../../../domain/models/Shop&Wallet/item_catalog.dart';
+import '../../../domain/models/Shop&Wallet/shop_rules.dart';
+import '../../../domain/repositories/Shop&Wallet/inventory_repository.dart';
+import '../../services/save_queue.dart';
+import '../../services/storage_service.dart';
 
 class InventoryRepositoryImpl extends ChangeNotifier implements InventoryRepository {
   InventoryRepositoryImpl(StorageService storage) : _storage = storage, _queue = SaveQueue(storage, _key);

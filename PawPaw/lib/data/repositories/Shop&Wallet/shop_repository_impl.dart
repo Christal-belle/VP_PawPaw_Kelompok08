@@ -1,8 +1,8 @@
 import 'dart:math';
-import '../../domain/models/item.dart';
-import '../../domain/models/shop_rules.dart';
-import '../../domain/repositories/shop_repository.dart';
-import '../services/shop_service.dart';
+import '../../../domain/models/Shop&Wallet/item.dart';
+import '../../../domain/models/Shop&Wallet/shop_rules.dart';
+import '../../../domain/repositories/Shop&Wallet/shop_repository.dart';
+import '../../services/shop_service.dart';
 
 class ShopRepositoryImpl implements ShopRepository {
   ShopRepositoryImpl(this._service, {Random? random}) : _random = random ?? Random();

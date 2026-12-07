@@ -1,4 +1,4 @@
-import '../models/item.dart';
+import '../../models/Shop&Wallet/item.dart';
 
 abstract class ShopRepository {
   Future<List<Item>> fetchCatalog();
