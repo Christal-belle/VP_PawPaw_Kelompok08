@@ -19,4 +19,14 @@ class StorageService {
     final storage = await _storage;
     await storage.remove(key);
   }
+
+  Future<int?> getInt(String key) async {
+    final storage = await _storage;
+    return storage.getInt(key);
+  }
+
+  Future<void> setInt(String key, int value) async {
+    final storage = await _storage;
+    await storage.setInt(key, value);
+  }
 }
