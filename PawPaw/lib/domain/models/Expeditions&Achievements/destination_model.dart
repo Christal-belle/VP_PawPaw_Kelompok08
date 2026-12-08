@@ -45,9 +45,7 @@ class Destination {
     hours: json['hours'] as int,
     minEnergy: json['minEnergy'] as int,
     energyCost: json['energyCost'] as int,
-    minStage: PetStage.values.byName(
-      json['minStage'] as String,
-    ),
+    minStage: PetStage.values.byName(json['minStage'] as String),
     coinMin: json['coinMin'] as int,
     coinMax: json['coinMax'] as int,
   );
