@@ -3,6 +3,8 @@
 2. blabla
 
 ## **ADR MODUL B:** ##
+Author: Alicia Kirty
+
 ## ADR-3: Saldo dari Riwayat Transaksi
 Context: Setiap perubahan koin harus dicatat. Saldo harus sama dengan 100 ditambah seluruh transaksi dan tidak boleh negatif (FR-TKO-05, FR-TKO-06, FR-TKO-07).
 
