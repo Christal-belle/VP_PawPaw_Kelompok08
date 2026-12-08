@@ -6,9 +6,15 @@ enum PetStatus {
 }
 
 enum PetStage {
-  baby,
-  teen,
-  adult,
+  bayi,
+  remaja,
+  dewasa,
+}
+
+enum PetType {
+  java,
+  css,
+  python,
 }
 
 class Pet {
@@ -23,6 +29,8 @@ class Pet {
   final int carePoints;
   final int sickHours;
 
+  final PetType type;
+
   const Pet({
     required this.id,
     required this.name,
@@ -32,6 +40,7 @@ class Pet {
     required this.age,
     required this.carePoints,
     this.sickHours = 0,
+    required this.type,
   });
 
   PetStatus get status {
@@ -52,14 +61,14 @@ class Pet {
 
   PetStage get stage {
     if (age >= 72 && carePoints >= 30) {
-      return PetStage.adult;
+      return PetStage.dewasa;
     }
 
     if (age >= 24) {
-      return PetStage.teen;
+      return PetStage.remaja;
     }
 
-    return PetStage.baby;
+    return PetStage.bayi;
   }
 
   Pet copyWith({
@@ -71,6 +80,7 @@ class Pet {
     int? age,
     int? carePoints,
     int? sickHours,
+    PetType? type,
   }) {
     return Pet(
       id: id ?? this.id,
@@ -81,6 +91,7 @@ class Pet {
       age: age ?? this.age,
       carePoints: carePoints ?? this.carePoints,
       sickHours: sickHours ?? this.sickHours,
+      type: type ?? this.type,
     );
   }
 }
