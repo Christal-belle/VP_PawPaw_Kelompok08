@@ -65,7 +65,7 @@ class AchievementTracker {
         _again = false;
         final pets = await _pets.getPets();
         if (pets.length >= 3) await _grant(AchievementIds.keluargaBesar);
-        if (pets.any((p) => p.stage == PetStage.adult)) {
+        if (pets.any((p) => p.stage == PetStage.dewasa)) {
           await _grant(AchievementIds.tumbuhDewasa);
         }
         if (_wallet.balance >= 300) await _grant(AchievementIds.juragan);
