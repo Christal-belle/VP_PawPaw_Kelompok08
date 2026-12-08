@@ -1,4 +1,10 @@
 import 'achievement_definitions.dart';
+import '../repositories/Expeditions&Achievements/achievement_repository.dart';
+import '../repositories/Expeditions&Achievements/expedition_repository.dart';
+import '../repositories/Pet&Time/pet_repository.dart';
+import '../repositories/Shop&Wallet/Wallets/wallet_repository.dart';
+import '../repositories/Pet&Time/GameClocks/game_clock_repository.dart';
+
 //TODO: push ke main baru import package dari module a dan b
 
   AchievementTracker({

@@ -1,9 +1,9 @@
 import 'package:flutter/foundation.dart';
 
-import '../../domain/models/destination_model.dart';
-import '../../domain/models/expedition_model.dart';
-import '../../domain/models/pending_reward_model.dart';
-import '../../domain/models/reward_result_model.dart';
+import '../../../domain/models/Expeditions&Achievements/destination_model.dart';
+import '../../../domain/models/Expeditions&Achievements/expedition_model.dart';
+import '../../../domain/models/Expeditions&Achievements/pending_reward_model.dart';
+import '../../../domain/models/Expeditions&Achievements/reward_result_model.dart';
 
 abstract class ExpeditionRepository implements Listenable {
   List<Destination> get destinations;

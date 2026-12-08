@@ -3,7 +3,7 @@ class Achievement {
     required this.id,
     required this.name,
     required this.reward,
-    required this.unlockedAtHour,
+    this.unlockedAtHour,
   });
 
   final String id;
