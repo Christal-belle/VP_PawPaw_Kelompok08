@@ -35,7 +35,8 @@ class FakeShopRepository implements ShopRepository {
   }
 }
 
-class FakeClockRepository implements GameClockRepository {
+class FakeClockRepository extends ChangeNotifier
+    implements GameClockRepository {
   FakeClockRepository([this.hour = 0]);
   int hour;
 
