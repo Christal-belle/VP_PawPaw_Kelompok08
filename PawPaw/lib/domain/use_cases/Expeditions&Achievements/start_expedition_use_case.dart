@@ -51,7 +51,7 @@ class StartExpeditionUseCase {
 
     // (3) Harus sehat
     if (pet.status == PetStatus.sick || pet.status == PetStatus.hungry) {
-      throw const ExpeditionRejected('Pet harus sehat dulu');
+      throw const ExpeditionRejected('Peliharaan harus sehat dulu');
     }
 
     // (4) Energi kurang
