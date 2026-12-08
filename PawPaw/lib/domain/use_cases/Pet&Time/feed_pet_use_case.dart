@@ -1,16 +1,20 @@
 import '../../models/Pet&Time/pet.dart';
 import '../../repositories/Pet&Time/pet_repository.dart';
 import '../../repositories/Shop&Wallet/inventory_repository.dart';
+import '../../repositories/Expeditions&Achievements/expedition_repository.dart';
 
 class FeedPetUseCase {
   final PetRepository _petRepository;
   final InventoryRepository _inventoryRepository;
+  final ExpeditionRepository _expeditionRepository;
 
   FeedPetUseCase({
     required PetRepository petRepository,
     required InventoryRepository inventoryRepository,
+    required ExpeditionRepository expeditionRepository,
   })  : _petRepository = petRepository,
-        _inventoryRepository = inventoryRepository;
+        _inventoryRepository = inventoryRepository,
+        _expeditionRepository = expeditionRepository;
 
   static const String biskuitId = 'biskuit';
   static const String ikanBakarId = 'ikan';
@@ -33,16 +37,20 @@ class FeedPetUseCase {
       return 'Item tidak valid';
     }
 
-    final quantity = _inventoryRepository.count(itemId);
-
-    if (quantity <= 0) {
-      return 'Barang habis';
-    }
-
     final pet = await _petRepository.getPetById(petId);
 
     if (pet == null) {
       return 'Peliharaan tidak ditemukan';
+    }
+
+    if (_expeditionRepository.expeditionOf(petId) != null) {
+      return 'Sedang berekspedisi';
+    }
+
+    final quantity = _inventoryRepository.count(itemId);
+
+    if (quantity <= 0) {
+      return 'Barang habis';
     }
 
     if (pet.status == PetStatus.sick && itemId != obatId) {
