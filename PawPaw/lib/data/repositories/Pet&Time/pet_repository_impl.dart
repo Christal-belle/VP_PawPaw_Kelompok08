@@ -30,6 +30,7 @@ class PetRepositoryImpl extends ChangeNotifier
       'age': pet.age,
       'carePoints': pet.carePoints,
       'sickHours': pet.sickHours,
+      'type': pet.type.name,
     };
   }
 
@@ -43,6 +44,9 @@ class PetRepositoryImpl extends ChangeNotifier
       age: json['age'],
       carePoints: json['carePoints'],
       sickHours: json['sickHours'] ?? 0,
+      type: PetType.values.firstWhere(
+        (type) => type.name == json['type'],
+        orElse: () => PetType.java,
     );
   }
 

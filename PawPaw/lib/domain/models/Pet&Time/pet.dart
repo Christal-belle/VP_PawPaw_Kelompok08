@@ -11,6 +11,12 @@ enum PetStage {
   adult,
 }
 
+enum PetType {
+  java,
+  css,
+  python,
+}
+
 class Pet {
   final String id;
   final String name;
@@ -23,6 +29,8 @@ class Pet {
   final int carePoints;
   final int sickHours;
 
+  final PetType type;
+
   const Pet({
     required this.id,
     required this.name,
@@ -32,6 +40,7 @@ class Pet {
     required this.age,
     required this.carePoints,
     this.sickHours = 0,
+    required this.type,
   });
 
   PetStatus get status {
@@ -71,6 +80,7 @@ class Pet {
     int? age,
     int? carePoints,
     int? sickHours,
+    PetType? type,
   }) {
     return Pet(
       id: id ?? this.id,
@@ -81,6 +91,7 @@ class Pet {
       age: age ?? this.age,
       carePoints: carePoints ?? this.carePoints,
       sickHours: sickHours ?? this.sickHours,
+      type: type ?? this.type,
     );
   }
 }
