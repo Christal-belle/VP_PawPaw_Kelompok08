@@ -1,17 +1,18 @@
-# flutter_application_1
+README.md (anggota, pemilik modul, twist, cara menjalankan aplikasi dan test)
 
-A new Flutter project.
+Anggota Kelompok 8:
+1. Alicia Kirty
+2. Christabelle Marjorie Halim
+3. Muhammad Rayhan
 
-## Getting Started
+Pemilik Modul:
+A: Christabelle
+B: Alicia
+C: Hanz
 
-This project is a starting point for a Flutter application.
+Twist:
+2 & 11
 
-A few resources to get you started if this is your first Flutter project:
+Cara menjalankan aplikasi:
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+Cara menjalankan test:
