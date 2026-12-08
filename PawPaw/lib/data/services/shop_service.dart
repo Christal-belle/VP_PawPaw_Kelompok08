@@ -10,7 +10,7 @@ class ShopService {
     if (_random.nextDouble() < failureRate) throw Exception('shop_unavailable');
     return [
       {'id': 'biskuit', 'name': 'Biskuit', 'price': 10, 'type': 'food', 'hunger': 15},
-      {'id': 'ikan', 'name': 'Ikan Bakar', 'price': 25, 'type': 'food', 'hunger': 35},
+      {'id': 'ikan_bakar', 'name': 'Ikan Bakar', 'price': 25, 'type': 'food', 'hunger': 35},
       {'id': 'obat', 'name': 'Obat', 'price': 40, 'type': 'medicine'},
       {'id': 'vitamin', 'name': 'Vitamin', 'price': 35, 'type': 'supplement'},
       {'id': 'bola', 'name': 'Bola', 'price': 30, 'type': 'toy'},
