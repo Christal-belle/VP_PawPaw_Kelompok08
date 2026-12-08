@@ -82,10 +82,15 @@ class AchievementTracker {
     final hour = await _clock.getCurrentHour();
     if (!await _achievements.unlock(id, hour)) return;
     final achievement = _achievements.all.firstWhere((a) => a.id == id);
-    _wallet.recordTransaction(
+
+    final recorded = _wallet.recordTransaction(
+      hour: hour,
       amount: achievement.reward,
       description: 'Pencapaian: ${achievement.name}',
-      hour: hour,
     );
+    if (!recorded) {
+      throw StateError('Reward "${achievement.name}" gagal dicatat');
+    }
+    await _wallet.flush();
   }
 }
