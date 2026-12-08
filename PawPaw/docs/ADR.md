@@ -1,8 +1,30 @@
 **ADR MODUL A:**
-1. blabla
-2. blabla
+Author: Christabelle Marjorie Halim
+## ADR-1: Pemakaian Use Case Tambahan (play dan sleep)
+Context: Play dan sleep memiliki beberapa aturan, seperti perubahan Happiness, Hunger, dan Energy, serta melibatkan beberapa repository. Jika seluruh perhitungan dimasukkan ke PetViewModel, ViewModel akan memiliki terlalu banyak tanggung jawab.
+
+Decision: Menggunakan PlayPetUseCase dan SleepPetUseCase untuk menangani aturan bisnis play dan sleep. PetViewModel hanya menerima aksi dari PetScreen dan meneruskannya ke Use Case. Use Case berinteraksi dengan repository yang dibutuhkan.
+
+Rationale: Pemisahan ini menerapkan prinsip Single Responsibility Principle. Logika bisnis ditempatkan di Use Case agar PetViewModel tetap berfokus pada pengelolaan interaksi antara UI dan logika aplikasi.
+
+Rejected alternative: Memasukkan seluruh perhitungan dan aturan play dan sleep langsung ke PetViewModel. Ditolak karena membuat ViewModel memiliki terlalu banyak tanggung jawab dan lebih sulit diuji.
+
+Consequences: Logika bisnis lebih terpisah, mudah dikelola, dan dapat diuji secara independen. Namun, jumlah class bertambah dan terdapat tambahan proses pemanggilan antar-layer.
+
+## ADR-2: Perubahan Status Pet Saat Tidur (Dragon Twist)
+Context: Kelompok kami mendapatkan Twist Dragon(TW-02) yang mengubah aturan dasar ketika pet sedang tidur. Setiap satu jam waktu permainan, Energy pet +25 dan Hunger +8, menggantikan perubahan status tidur normal. Aturan ini harus diterapkan secara konsisten setiap kali waktu permainan berjalan.
+
+Decision: Dragon Twist diimplementasikan pada AdvanceTimeUseCase karena aturan ini berkaitan dengan perubahan status pet setiap kali waktu permainan berjalan. Ketika pet sedang tidur, class ini menerapkan tambahan Energy sebesar 25 dan Hunger sebesar 8 setiap jam. 
+Sementara itu, SleepPetUseCase tetap bertanggung jawab menangani aksi tidur, seperti validasi dan memulai proses tidur, serta menggunakan AdvanceTimeUseCase untuk menjalankan perkembangan waktu selama pet tidur.
+
+Rationale: AdvanceTimeUseCase dipilih karena perubahan status pet berdasarkan waktu sebaiknya ditangani di satu tempat. Dengan begitu, aturan Dragon Twist tidak hanya bergantung pada aksi tidur dan dapat diterapkan secara konsisten.
+
+Rejected alternative: Mengimplementasikan Dragon Twist langsung di SleepPetUseCase atau PetScreen. Ditolak karena aturan perubahan status akan terlalu bergantung pada proses tidur atau tampilan tertentu, sehingga berisiko menduplikasi logika ketika waktu berjalan melalui proses lain.
+
+Consequences: Aturan Dragon Twist memiliki satu tempat implementasi sehingga lebih mudah dikelola dan diuji. Namun, AdvanceTimeUseCase perlu menangani kondisi tambahan untuk membedakan pet yang sedang tidur dan pet yang tidak tidur.
 
 ## **ADR MODUL B:** ##
+Author: Alicia Kirty
 ## ADR-3: Saldo dari Riwayat Transaksi
 Context: Setiap perubahan koin harus dicatat. Saldo harus sama dengan 100 ditambah seluruh transaksi dan tidak boleh negatif (FR-TKO-05, FR-TKO-06, FR-TKO-07).
 
