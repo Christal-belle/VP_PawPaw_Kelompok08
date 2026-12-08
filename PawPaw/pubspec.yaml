@@ -61,8 +61,7 @@ flutter:
   assets:
     - assets/images/pets/java/
     - assets/images/pets/css/
-    - assets/images/pets/python/
-
+    - assets/images/pets/phyton/
 
   # To add assets to your application, add an assets section, like this:
   # assets:

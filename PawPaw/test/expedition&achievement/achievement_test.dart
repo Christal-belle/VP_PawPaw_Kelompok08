@@ -23,7 +23,7 @@ void main() {
     pets = FakePetRepository([makePet()]); clock = FakeClockRepository(7);
     expeditions = FakeExpeditionRepository(); wallet = FakeWalletRepository();
     inventory = FakeInventoryRepository(); achievements = FakeAchievementRepository();
-    feed = FeedPetUseCase(petRepository: pets, inventoryRepository: inventory, expeditionRepository: expeditions,);
+    feed = FeedPetUseCase(petRepository: pets, inventoryRepository: inventory, expeditionRepository: expeditions);
     tracker = AchievementTracker(achievements: achievements, expeditions: expeditions,
         pets: pets, wallet: wallet, clock: clock)..start();
   });
