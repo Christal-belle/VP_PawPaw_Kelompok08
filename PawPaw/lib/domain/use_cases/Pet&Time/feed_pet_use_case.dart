@@ -1,15 +1,16 @@
-import '../models/pet.dart';
-import '../repositories/pet_repository.dart';
-import '../repositories/inventory_repository.dart';
+import '../../models/Pet&Time/pet.dart';
+import '../../repositories/Pet&Time/pet_repository.dart';
+import '../../repositories/Shop&Wallet/inventory_repository.dart';
 
 class FeedPetUseCase {
   final PetRepository _petRepository;
   final InventoryRepository _inventoryRepository;
 
   FeedPetUseCase({
-    required this._petRepository,
-    required this._inventoryRepository,
-  });
+    required PetRepository petRepository,
+    required InventoryRepository inventoryRepository,
+  })  : _petRepository = petRepository,
+        _inventoryRepository = inventoryRepository;
 
   static const String biskuitId = 'biskuit';
   static const String ikanBakarId = 'ikan';
@@ -21,7 +22,6 @@ class FeedPetUseCase {
     required String itemId,
     required int gameDay,
   }) async {
-
     final validItemIds = [
       biskuitId,
       ikanBakarId,
@@ -61,13 +61,13 @@ class FeedPetUseCase {
     }
 
     if (itemId == vitaminId) {
-      final sudahMinumVitamin =
+      final alreadyGiven =
           await _petRepository.hasGivenVitaminToday(
         petId,
         gameDay,
       );
 
-      if (sudahMinumVitamin) {
+      if (alreadyGiven) {
         return 'Sudah minum vitamin hari ini';
       }
     }
@@ -75,7 +75,7 @@ class FeedPetUseCase {
     var hunger = pet.hunger;
     var happiness = pet.happiness;
     var energy = pet.energy;
-    var carePoints = pet.carePoints;
+    final carePoints = pet.carePoints + 1;
 
     if (itemId == biskuitId) {
       hunger -= 15;
@@ -92,8 +92,6 @@ class FeedPetUseCase {
     happiness = happiness.clamp(0, 100).toInt();
     energy = energy.clamp(0, 100).toInt();
 
-    carePoints += 1;
-
     final updatedPet = pet.copyWith(
       hunger: hunger,
       happiness: happiness,
@@ -101,15 +99,14 @@ class FeedPetUseCase {
       carePoints: carePoints,
     );
 
-    final berhasilMengurangiStok =
-      _inventoryRepository.removeItem(itemId, 1);
+    final successfullyRemoved =
+        _inventoryRepository.removeItem(itemId, 1);
 
-    if (!berhasilMengurangiStok) {
+    if (!successfullyRemoved) {
       return 'Gagal menggunakan item';
     }
 
     await _inventoryRepository.flush();
-
     await _petRepository.savePet(updatedPet);
 
     if (itemId == vitaminId) {
@@ -118,6 +115,15 @@ class FeedPetUseCase {
         gameDay,
       );
     }
+
+    _petRepository.publishFeedEvent(
+      FeedEvent(
+        petId: petId,
+        itemId: itemId,
+        wasSick: pet.status == PetStatus.sick,
+        isSickAfter: updatedPet.status == PetStatus.sick,
+      ),
+    );
 
     return null;
   }

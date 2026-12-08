@@ -3,7 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import '../../../data/repositories/Expeditions&Achievements/achievement_repository.dart';
+import '../../../domain/repositories/Expeditions&Achievements/achievement_repository.dart';
 import '../../../domain/models/Expeditions&Achievements/achievement_model.dart';
 import '../../../domain/achievement_definitions.dart';
 import '../../../data/services/storage_service.dart';
