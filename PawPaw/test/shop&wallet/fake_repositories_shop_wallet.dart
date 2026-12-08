@@ -46,6 +46,7 @@ class FakeClockRepository extends ChangeNotifier
   @override
   Future<void> setCurrentHour(int hour) async {
     this.hour = hour;
+    notifyListeners();
   }
 }
 
