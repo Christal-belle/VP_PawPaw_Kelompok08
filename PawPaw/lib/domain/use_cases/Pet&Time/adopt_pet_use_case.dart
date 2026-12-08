@@ -45,8 +45,8 @@ class AdoptPetUseCase {
     if (!isFreeAdoption) {
       final hasEligiblePet = pets.any(
         (pet) =>
-            pet.stage == PetStage.teen ||
-            pet.stage == PetStage.adult,
+            pet.stage == PetStage.remaja ||
+            pet.stage == PetStage.dewasa,
       );
 
       if (!hasEligiblePet) {

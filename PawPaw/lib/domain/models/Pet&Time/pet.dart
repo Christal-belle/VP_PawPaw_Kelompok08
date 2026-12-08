@@ -6,9 +6,9 @@ enum PetStatus {
 }
 
 enum PetStage {
-  baby,
-  teen,
-  adult,
+  bayi,
+  remaja,
+  dewasa,
 }
 
 enum PetType {
@@ -61,14 +61,14 @@ class Pet {
 
   PetStage get stage {
     if (age >= 72 && carePoints >= 30) {
-      return PetStage.adult;
+      return PetStage.dewasa;
     }
 
     if (age >= 24) {
-      return PetStage.teen;
+      return PetStage.remaja;
     }
 
-    return PetStage.baby;
+    return PetStage.bayi;
   }
 
   Pet copyWith({
