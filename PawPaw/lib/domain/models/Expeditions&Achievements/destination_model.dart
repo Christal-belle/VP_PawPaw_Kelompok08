@@ -1,3 +1,5 @@
+import '../Pet&Time/pet.dart';
+
 class Destination {
   const Destination({
     required this.id,
@@ -15,7 +17,7 @@ class Destination {
   final int hours;
   final int minEnergy;
   final int energyCost;
-  final String minStage;
+  final PetStage minStage;
   final int coinMin;
   final int coinMax;
 
@@ -43,7 +45,7 @@ class Destination {
     hours: json['hours'] as int,
     minEnergy: json['minEnergy'] as int,
     energyCost: json['energyCost'] as int,
-    minStage: json['minStage'] as String,
+    minStage: PetStage.values.byName(m['minStage'] as String),
     coinMin: json['coinMin'] as int,
     coinMax: json['coinMax'] as int,
   );
