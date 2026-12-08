@@ -47,6 +47,7 @@ class PetRepositoryImpl extends ChangeNotifier
       type: PetType.values.firstWhere(
         (type) => type.name == json['type'],
         orElse: () => PetType.java,
+      ),
     );
   }
 
