@@ -1,6 +1,4 @@
-import 'models/achievement_model.dart';
-
-//TODO: push ke main baru import package dari module a dan b
+import 'models/Expeditions&Achievements/achievement_model.dart';
 
 class AchievementIds {
   const AchievementIds._();

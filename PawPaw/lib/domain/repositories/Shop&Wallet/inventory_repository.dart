@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import '../models/inventory_entry.dart';
+import '../../models/Shop&Wallet/inventory_entry.dart';
 
 abstract class InventoryRepository implements Listenable {
   List<InventoryEntry> get entries;

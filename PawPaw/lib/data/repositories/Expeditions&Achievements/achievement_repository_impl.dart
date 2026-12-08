@@ -3,11 +3,10 @@ import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
 
-import '../../data/repository/achievement_repository.dart';
-import '../../domain/models/achievement_model.dart';
-import '../../domain/achievement_definitions.dart';
-
-//TODO: push ke main baru import package dari module a dan b
+import '../../../domain/repositories/Expeditions&Achievements/achievement_repository.dart';
+import '../../../domain/models/Expeditions&Achievements/achievement_model.dart';
+import '../../../domain/achievement_definitions.dart';
+import '../../../data/services/storage_service.dart';
 
 class AchievementRepositoryImpl extends ChangeNotifier
     implements AchievementRepository {
@@ -21,7 +20,7 @@ class AchievementRepositoryImpl extends ChangeNotifier
 
   /// Dipanggil sekali saat aplikasi mulai (konstruktor tidak bisa await).
   Future<void> load() async {
-    final raw = await _storage.read(_key);
+    final raw = await _storage.getString(_key);
     if (raw == null) return;
     final saved = (jsonDecode(raw) as Map<String, dynamic>).cast<String, int>();
     _all = [
@@ -52,7 +51,7 @@ class AchievementRepositoryImpl extends ChangeNotifier
     return true;
   }
 
-  Future<void> _save() => _storage.write(
+  Future<void> _save() => _storage.setString(
     _key,
     jsonEncode({
       for (final a in _all)

@@ -1,10 +1,10 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
-import '../../domain/models/shop_rules.dart';
-import '../../domain/models/wallet_transaction.dart';
-import '../../domain/repositories/wallet_repository.dart';
-import '../services/save_queue.dart';
-import '../services/storage_service.dart';
+import '../../../domain/models/Shop&Wallet/shop_rules.dart';
+import '../../../domain/models/Shop&Wallet/wallet_transaction.dart';
+import '../../../domain/repositories/Shop&Wallet/wallet_repository.dart';
+import '../../services/save_queue.dart';
+import '../../services/storage_service.dart';
 
 class WalletRepositoryImpl extends ChangeNotifier implements WalletRepository {
   WalletRepositoryImpl(StorageService storage) : _storage = storage, _queue = SaveQueue(storage, _key);

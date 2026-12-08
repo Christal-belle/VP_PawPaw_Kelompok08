@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../domain/models/achievement_model.dart';
+import '../../../domain/models/Expeditions&Achievements/achievement_model.dart';
 
 abstract class AchievementRepository implements Listenable {
   List<Achievement> get all;

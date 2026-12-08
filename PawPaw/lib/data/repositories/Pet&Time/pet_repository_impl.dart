@@ -1,17 +1,24 @@
+import 'dart:async';
 import 'dart:convert';
+import 'package:flutter/foundation.dart';
+import '../../../domain/models/Pet&Time/pet.dart';
+import '../../../domain/repositories/Pet&Time/pet_repository.dart';
+import '../../services/storage_service.dart';
 
-import '../../domain/models/pet.dart';
-import '../../domain/repositories/pet_repository.dart';
-import '../services/storage_service.dart';
-
-class PetRepositoryImpl implements PetRepository {
+class PetRepositoryImpl extends ChangeNotifier
+    implements PetRepository {
   final StorageService _storageService;
 
   PetRepositoryImpl(this._storageService);
 
   static const String _petsKey = 'pets';
-
   static const String _vitaminRecordsKey = 'vitamin_records';
+
+  final StreamController<FeedEvent> _feedEventController =
+      StreamController<FeedEvent>.broadcast();
+
+  @override
+  Stream<FeedEvent> get feedEvents => _feedEventController.stream;
 
   Map<String, dynamic> _petToJson(Pet pet) {
     return {
@@ -89,6 +96,8 @@ class PetRepositoryImpl implements PetRepository {
     );
 
     await _storageService.setString(_petsKey, data);
+
+    notifyListeners();
   }
 
   @override
@@ -101,28 +110,42 @@ class PetRepositoryImpl implements PetRepository {
   }
 
   @override
-  Future<bool> hasGivenVitaminToday(String petId, int gameDay) async {
-    final data = await _storageService.getString(_vitaminRecordsKey);
+  Future<bool> hasGivenVitaminToday(
+    String petId,
+    int gameDay,
+  ) async {
+    final data = await _storageService.getString(
+      _vitaminRecordsKey,
+    );
 
     if (data == null) {
       return false;
     }
 
     final records = jsonDecode(data) as Map<String, dynamic>;
-    final pets = List<String>.from(records[gameDay.toString()] ?? []);
+
+    final pets = List<String>.from(
+      records[gameDay.toString()] ?? [],
+    );
 
     return pets.contains(petId);
   }
 
   @override
-  Future<void> recordVitaminGiven(String petId, int gameDay) async {
-    final data = await _storageService.getString(_vitaminRecordsKey);
+  Future<void> recordVitaminGiven(
+    String petId,
+    int gameDay,
+  ) async {
+    final data = await _storageService.getString(
+      _vitaminRecordsKey,
+    );
 
     final Map<String, dynamic> records = data == null
         ? {}
         : jsonDecode(data) as Map<String, dynamic>;
 
     final dayKey = gameDay.toString();
+
     final pets = List<String>.from(records[dayKey] ?? []);
 
     if (!pets.contains(petId)) {
@@ -135,5 +158,18 @@ class PetRepositoryImpl implements PetRepository {
       _vitaminRecordsKey,
       jsonEncode(records),
     );
+  }
+
+  @override
+  void publishFeedEvent(FeedEvent event) {
+    if (!_feedEventController.isClosed) {
+      _feedEventController.add(event);
+    }
+  }
+
+  @override
+  void dispose() {
+    _feedEventController.close();
+    super.dispose();
   }
 }
