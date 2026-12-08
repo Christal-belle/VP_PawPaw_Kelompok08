@@ -37,7 +37,7 @@ class AdoptPetUseCase {
     }
 
     if (pets.length >= maxPets) {
-      return 'Maksimal hanya 3 pet';
+      return 'Maksimal 3 peliharaan';
     }
 
     final isFreeAdoption = pets.isEmpty;
@@ -50,18 +50,18 @@ class AdoptPetUseCase {
       );
 
       if (!hasEligiblePet) {
-        return 'Butuh pet tahap Teen atau Adult untuk adopsi';
+        return 'Butuh peliharaan Remaja';
       }
 
       if (_walletRepository.balance < adoptionCost) {
-        return 'Coins tidak cukup';
+        return 'Koin tidak cukup';
       }
 
       final transactionRecorded =
           _walletRepository.recordTransaction(
         hour: currentHour,
         amount: -adoptionCost,
-        description: 'Adopsi pet: $trimmedName',
+        description: 'Adopsi $trimmedName',
       );
 
       if (!transactionRecorded) {
